@@ -1,0 +1,51 @@
+name: Update news
+
+on:
+  schedule:
+    # 06:30 JST every day (= 21:30 UTC). GitHub may start scheduled runs a few minutes late.
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "sources.toml"
+      - "scripts/**"
+      - "src/**"
+      - ".github/workflows/update.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch news and build site
+        run: python scripts/build.py
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

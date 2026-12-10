@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="noindex">
+  <title>朝のAIニュース</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css?v=__VERSION__">
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <div>
+        <h1>朝のAIニュース</h1>
+        <p class="updated" id="updated"></p>
+      </div>
+      <button class="bm-toggle" id="bm-toggle" type="button" aria-expanded="false" aria-controls="bm-panel">
+        <span aria-hidden="true">★</span> 深掘り <span class="count" id="bm-count">0</span>
+      </button>
+    </div>
+    <section class="bm-panel" id="bm-panel" hidden aria-label="深掘りリスト">
+      <div class="bm-actions">
+        <button type="button" id="copy-urls">URLを一括コピー</button>
+        <button type="button" id="copy-md">タイトル付き</button>
+        <button type="button" id="clear-bm" class="danger">全部外す</button>
+      </div>
+      <ul class="bm-list" id="bm-list"></ul>
+      <p class="empty" id="bm-empty">☆ を押した記事がここに集まります。</p>
+    </section>
+  </header>
+
+  <main id="main">
+    <ul class="cards" id="cards"></ul>
+    <p class="empty" id="cards-empty" hidden>このタブの記事はありません。</p>
+    <p class="errors" id="errors" hidden></p>
+  </main>
+
+  <nav class="tabs" id="tabs" aria-label="カテゴリ"></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script id="news-data" type="application/json">__NEWS_DATA__</script>
+  <script src="app.js?v=__VERSION__"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+# ニュースの取得元の設定
+# ソースを足すときは [[sources]] のブロックをコピーして書き換える。
+# 一時的に止めたいときは enabled = false を書く。
+
+[settings]
+max_items_per_source = 10   # 1ソースあたりの最大件数（各ソースの limit で上書きできる）
+max_age_days = 14           # これより古い記事は出さない（0 で無制限・Hacker News には効かない）
+timeout_sec = 20            # 1リクエストのタイムアウト秒数
+new_badge_hours = 24        # この時間内に公開された記事に NEW を付ける
+
+# タブの並び順もこの順番になる。
+# sort = "date"（新しい順）または "rank"（ソースの並び順のまま・ランキング向け）
+[[categories]]
+id = "trend"
+label = "海外トレンド"
+sort = "rank"
+
+[[categories]]
+id = "official"
+label = "公式"
+sort = "date"
+
+[[categories]]
+id = "domestic"
+label = "国内"
+sort = "date"
+
+# type は次の2つ
+#   "hackernews" … Hacker News 公式APIのトップ記事
+#   "rss"        … RSS 2.0 / RSS 1.0 / Atom（自動判定）
+
+[[sources]]
+name = "Hacker News"
+category = "trend"
+type = "hackernews"
+limit = 10
+
+[[sources]]
+name = "Anthropic"
+category = "official"
+type = "rss"
+# Anthropic は公式RSSを出していないため、anthropic.com/news を毎日変換している
+# 有志のフィード（github.com/Olshansk/rss-feeds）を使う。
+url = "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"
+
+[[sources]]
+name = "OpenAI"
+category = "official"
+type = "rss"
+url = "https://openai.com/news/rss.xml"
+
+[[sources]]
+name = "Google AI"
+category = "official"
+type = "rss"
+url = "https://blog.google/technology/ai/rss/"
+
+[[sources]]
+name = "Zenn (LLM)"
+category = "domestic"
+type = "rss"
+url = "https://zenn.dev/topics/llm/feed"
+
+[[sources]]
+name = "Zenn (AI)"
+category = "domestic"
+type = "rss"
+url = "https://zenn.dev/topics/ai/feed"
+
+# 追加例（コメントを外すと有効になる）
+# [[sources]]
+# name = "Google DeepMind"
+# category = "official"
+# type = "rss"
+# url = "https://deepmind.google/blog/rss.xml"
+#
+# [[sources]]
+# name = "Zenn (Claude Code)"
+# category = "domestic"
+# type = "rss"
+# url = "https://zenn.dev/topics/claudecode/feed"
